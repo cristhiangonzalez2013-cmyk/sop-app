@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOP">
+<meta name="theme-color" content="#0D0D1A">
+<meta name="description" content="Sistema Operativo Personal — Tu coach de hábitos e inteligencia emocional">
+
+<!-- PWA Icons (inline SVG as data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230D0D1A'/%3E%3Ctext x='90' y='120' font-size='90' text-anchor='middle' font-family='system-ui'%3E⚡%3C/text%3E%3C/svg%3E">
+
+<title>SOP — Sistema Operativo Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+:root{
+  --bg:#0D0D1A;--bg2:#12122A;--bg3:#1A1A35;--bg4:#222244;
+  --sop:#6C63FF;--sop2:#8B85FF;--sop-dim:rgba(108,99,255,0.15);
+  --orange:#FF6B35;--orange-dim:rgba(255,107,53,0.15);
+  --red:#FF4757;--blue:#3742FA;--violet:#A855F7;--green:#2ED573;--gold:#FFD700;
+  --text:#F0F0FF;--text2:#9898BB;--text3:#5A5A7A;
+  --card:rgba(255,255,255,0.05);--card2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);--border2:rgba(108,99,255,0.3);
+  --r:14px;--r2:20px;--r3:28px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--text);font-family:'Inter',sans-serif;overscroll-behavior:none}
+.app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 80px;display:none;padding-top:calc(var(--safe-top) + 0px)}
+.screen.active{display:block}
+::-webkit-scrollbar{display:none}
+
+/* NAV */
+.nav{position:absolute;bottom:0;left:0;right:0;background:rgba(13,13,26,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;padding-bottom:calc(10px + var(--safe-bottom));z-index:100}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 14px;border-radius:10px;transition:all .2s;-webkit-user-select:none}
+.nav-icon{font-size:22px;line-height:1}
+.nav-label{font-size:10px;font-weight:500;color:var(--text3);transition:color .2s}
+.nav-btn.active .nav-label{color:var(--sop2)}
+
+/* HEADERS */
+.screen-header{padding:calc(var(--safe-top) + 48px) 20px 16px;position:sticky;top:0;z-index:10;background:var(--bg)}
+.screen-title{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--text)}
+.screen-sub{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:16px;margin:0 16px 12px}
+.card-accent{background:var(--sop-dim);border-color:var(--border2)}
+.card-row{display:flex;justify-content:space-between;align-items:center}
+.card-label{font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.tag-sop{background:var(--sop-dim);color:var(--sop2);border:1px solid var(--border2)}
+.tag-green{background:rgba(46,213,115,.15);color:var(--green);border:1px solid rgba(46,213,115,.25)}
+.tag-red{background:rgba(255,71,87,.15);color:var(--red);border:1px solid rgba(255,71,87,.25)}
+.tag-gold{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.2)}
+.tag-orange{background:var(--orange-dim);color:var(--orange);border:1px solid rgba(255,107,53,.25)}
+.tag-violet{background:rgba(168,85,247,.15);color:var(--violet);border:1px solid rgba(168,85,247,.25)}
+
+/* BUTTONS */
+.btn{width:100%;padding:15px;border:none;border-radius:var(--r);font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;-webkit-user-select:none}
+.btn-primary{background:var(--sop);color:#fff}
+.btn-primary:active{transform:scale(.97);opacity:.9}
+.btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:active{transform:scale(.97)}
+.btn-sm{padding:10px 16px;font-size:13px;width:auto;border-radius:10px}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--sop2)}
+
+/* XP BAR */
+.xp-bar-wrap{background:rgba(255,255,255,0.06);border-radius:4px;height:5px;overflow:hidden}
+.xp-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sop),var(--sop2));transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* HABIT ITEM */
+.habit-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:0 16px 8px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.habit-item.done{border-color:rgba(46,213,115,.3);background:rgba(46,213,115,.05)}
+.habit-item.min{border-color:rgba(255,215,0,.3);background:rgba(255,215,0,.04)}
+.habit-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.habit-info{flex:1;min-width:0}
+.habit-name{font-size:14px;font-weight:600;color:var(--text)}
+.habit-sub{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* AREAS ROW */
+.areas-row{display:flex;gap:12px;padding:0 16px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.area-dot{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}
+.area-ring{width:52px;height:52px;position:relative}
+.area-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.area-ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:3}
+.area-ring-fill{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+.area-icon-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.area-name{font-size:10px;color:var(--text2);font-weight:500}
+
+/* EMOTION SCALE */
+.emo-scale{display:flex;gap:8px;justify-content:space-between;padding:0 4px}
+.emo-btn{flex:1;height:54px;border-radius:14px;border:2px solid transparent;background:var(--card2);cursor:pointer;font-size:22px;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.emo-btn:active{transform:scale(.9)}
+.emo-btn.selected{border-color:var(--sop);background:var(--sop-dim);transform:scale(1.06)}
+
+/* TOAST */
+.toast{position:absolute;top:calc(var(--safe-top) + 16px);left:16px;right:16px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:13px 16px;font-size:13px;font-weight:600;color:var(--text);z-index:999;transition:opacity .3s,transform .3s cubic-bezier(.4,0,.2,1);white-space:nowrap;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(-8px);pointer-events:none;overflow:hidden}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast-icon{font-size:17px;flex-shrink:0}
+.toast-msg{flex:1;overflow:hidden;text-overflow:ellipsis}
+.toast-xp{color:var(--gold);font-size:13px;font-weight:700;flex-shrink:0}
+
+/* STOP MODAL */
+.stop-overlay{position:absolute;inset:0;background:rgba(13,13,26,.97);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+.stop-overlay.show{display:flex}
+.stop-ring{width:140px;height:140px;border-radius:50%;border:2px solid rgba(168,85,247,.3);display:flex;align-items:center;justify-content:center;margin-bottom:32px;position:relative}
+.breath-dot{width:80px;height:80px;border-radius:50%;background:rgba(168,85,247,.2);border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;font-size:30px;transition:transform 4s ease-in-out}
+.breath-dot.expand{transform:scale(1.7)}
+.breath-dot.contract{transform:scale(1);transition:transform 6s ease-in-out}
+.stop-phase-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin-bottom:10px}
+.stop-phase-desc{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:28px}
+
+/* CHECK ITEMS */
+.check-item{display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.check-item:active{background:var(--card2)}
+.check-box{width:26px;height:26px;border-radius:8px;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:all .2s}
+.check-item.checked .check-box{background:var(--sop);border-color:var(--sop);color:#fff}
+.check-text{font-size:14px;color:var(--text);line-height:1.3}
+.check-item.checked .check-text{color:var(--text2);text-decoration:line-through}
+
+/* BUDGET RING */
+.budget-ring-wrap{position:relative;width:170px;height:170px;margin:0 auto 8px}
+.budget-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.budget-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.budget-amt{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
+.budget-lbl{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1}
+.stat-label{font-size:11px;color:var(--text2);margin-top:4px}
+
+/* LEVEL BADGE */
+.level-badge{background:linear-gradient(135deg,var(--sop),var(--violet));border-radius:12px;padding:4px 12px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+
+/* SECTION LABEL */
+.section-label{padding:8px 16px 8px;font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.8px;text-transform:uppercase}
+
+/* AXIS */
+.axis-bubble{background:var(--sop-dim);border:1px solid var(--border2);border-radius:var(--r2);border-top-left-radius:4px;padding:14px 16px;margin:0 16px 12px}
+.axis-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.axis-avatar{width:30px;height:30px;border-radius:50%;background:var(--sop);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.axis-name{font-size:12px;font-weight:700;color:var(--sop2)}
+.axis-text{font-size:13px;color:var(--text);line-height:1.55}
+
+/* INPUT */
+.sop-input{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-size:15px;color:var(--text);font-family:'Inter',sans-serif;width:100%;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.sop-input:focus{border-color:var(--border2)}
+.sop-input::placeholder{color:var(--text3)}
+
+/* MISSION CARD */
+.mission-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:0 16px 8px}
+.mission-bar-bg{height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:10px;overflow:hidden}
+.mission-bar-fill{height:100%;border-radius:2px;transition:width .6s}
+
+/* WEEK GRID */
+.week-grid{display:flex;gap:4px}
+.day-cell{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.day-name{font-size:10px;color:var(--text3)}
+.day-dot{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.day-dot.done{background:var(--sop);color:#fff}
+.day-dot.partial{background:rgba(255,107,53,.2);color:var(--orange)}
+.day-dot.today{border:2px solid var(--sop2);color:var(--sop2)}
+.day-dot.empty{background:var(--card);color:var(--text3)}
+
+/* HOME HERO */
+.home-hero{padding:calc(var(--safe-top) + 52px) 20px 20px}
+
+/* XP FLOAT */
+@keyframes xp-float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.xp-float{position:absolute;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--gold);pointer-events:none;z-index:300;animation:xp-float .9s ease-out forwards;text-shadow:0 0 20px rgba(255,215,0,.5)}
+
+/* ONBOARDING */
+.ob-screen{padding:calc(var(--safe-top) + 40px) 24px calc(var(--safe-bottom) + 32px);display:flex;flex-direction:column;min-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ob-step{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:.8px;margin-bottom:6px;text-transform:uppercase}
+.ob-title{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.ob-sub{font-size:15px;color:var(--text2);line-height:1.65;margin-bottom:28px}
+.step-dots{display:flex;gap:6px;margin-bottom:28px}
+.step-dot{height:5px;border-radius:3px;background:var(--text3);transition:all .3s}
+.step-dot.w-short{width:6px}
+.step-dot.w-long{width:22px;background:var(--sop)}
+
+/* BREATH RING ANIMATION */
+@keyframes ring-pulse{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.35)}50%{box-shadow:0 0 0 20px rgba(168,85,247,0)}}
+.stop-ring{animation:ring-pulse 3s ease-in-out infinite}
+
+/* REFRAME CARD */
+.reframe-card{background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:16px;margin:0 16px 12px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">⚡</span>
+  <span class="toast-msg" id="toast-msg">Listo</span>
+  <span class="toast-xp" id="toast-xp"></span>
+</div>
+
+<!-- STOP MODAL -->
+<div class="stop-overlay" id="stop-overlay">
+  <div class="stop-ring">
+    <div class="breath-dot" id="breath-dot">🌬️</div>
+  </div>
+  <div class="stop-phase-title" id="stop-title">Protocolo STOP</div>
+  <div class="stop-phase-desc" id="stop-desc">Antes de actuar, tomemos un momento.</div>
+
+  <div id="stop-emotions" style="display:none;width:100%;margin-bottom:24px">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px">¿Cómo te sientes ahora?</div>
+    <div class="emo-scale">
+      <button class="emo-btn" onclick="stopSelectEmo(this,'😡','Enojado')">😡</button>
+      <button class="emo-btn" onclick="stopSelectEmo(this,'😤','Frustrado')">😤</button>
+      <button class="emo-btn" onclick="stopSelectEmo(this,'😰','Ansioso')">😰</button>
+      <button class="emo-btn" onclick="stopSelectEmo(this,'😔','Triste')">😔</button>
+      <button class="emo-btn" onclick="stopSelectEmo(this,'😌','Bien')">😌</button>
+    </div>
+  </div>
+
+  <div id="stop-done" style="display:none;text-align:center">
+    <div style="font-size:52px;margin-bottom:14px">✅</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--green);margin-bottom:8px">Pausa completada</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:24px">Identificar el detonante ya es progreso. +80 XP de IE</div>
+    <button class="btn btn-primary" style="max-width:280px" onclick="closeStop()">Entrar al modo casa ✓</button>
+  </div>
+
+  <button class="btn btn-ghost btn-sm" style="max-width:200px;margin-top:20px" onclick="closeStop()" id="stop-skip-btn">Saltar protocolo</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ONBOARDING
+═══════════════════════════════════════════ -->
+<div id="onboarding" style="height:100%;overflow:hidden">
+
+  <!-- STEP 1 -->
+  <div class="ob-screen" id="ob1">
+    <div class="step-dots">
+      <div class="step-dot w-long"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+    </div>
+    <div class="ob-step">Paso 1 de 5</div>
+    <div class="ob-title">Tu sistema operativo personal</div>
+    <div class="ob-sub">SOP no registra hábitos. Los diseña. Vamos a construir el sistema que hace que tu mejor versión sea el resultado automático de tu entorno, no de tu fuerza de voluntad.</div>
+    <div style="background:var(--sop-dim);border:1px solid var(--border2);border-radius:var(--r2);padding:24px;text-align:center;margin-bottom:32px">
+      <div style="font-size:56px;margin-bottom:12px">⚡</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--sop2)">Sistema Operativo Personal</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:6px">MVP v1.0 — Diseñado desde tu comportamiento real</div>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary" onclick="goOb(2)">Empecemos →</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="ob-screen" id="ob2" style="display:none">
+    <div class="step-dots">
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-long"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+    </div>
+    <div class="ob-step">Paso 2 de 5</div>
+    <div class="ob-title">¿Quién quieres ser?</div>
+    <div class="ob-sub">SOP funciona desde la identidad, no desde las metas. Cada hábito completado es un voto por la persona que describes aquí.</div>
+    <textarea class="sop-input" id="identity-input" rows="4" placeholder="Soy una persona saludable, disciplinada, emocionalmente inteligente, con excelente condición física, que aprende todos los días y ejecuta más de lo que consume..." style="resize:none;margin-bottom:12px"></textarea>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary" onclick="goOb(3)" style="margin-bottom:10px">Continuar →</button>
+    <button class="btn btn-ghost" onclick="goOb(3)">Saltar por ahora</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="ob-screen" id="ob3" style="display:none">
+    <div class="step-dots">
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-long"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+    </div>
+    <div class="ob-step">Paso 3 de 5</div>
+    <div class="ob-title">Tus 5 hábitos ancla</div>
+    <div class="ob-sub">Priorizados por impacto conductual. El primero habilita todos los demás.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(108,99,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px">🌙</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Checklist Nocturno</div><div style="font-size:12px;color:var(--text2)">El hábito ancla de todo el sistema</div></div>
+        <span class="tag tag-sop">+150 XP</span>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,71,87,.15);display:flex;align-items:center;justify-content:center;font-size:20px">⏰</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Levantada Temprana</div><div style="font-size:12px;color:var(--text2)">Antes de las 6:30 AM</div></div>
+        <span class="tag tag-red">+100 XP</span>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,71,87,.15);display:flex;align-items:center;justify-content:center;font-size:20px">🏋️</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Entrenamiento</div><div style="font-size:12px;color:var(--text2)">Fuerza, cardio o híbrido</div></div>
+        <span class="tag tag-red">+150 XP</span>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(168,85,247,.15);display:flex;align-items:center;justify-content:center;font-size:20px">🚪</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Protocolo Llegada</div><div style="font-size:12px;color:var(--text2)">Transición emocional 6 PM</div></div>
+        <span class="tag tag-violet">+80 XP</span>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,215,0,.12);display:flex;align-items:center;justify-content:center;font-size:20px">💰</div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">Presupuesto Comida</div><div style="font-size:12px;color:var(--text2)">Máx. 100.000 COP/semana</div></div>
+        <span class="tag tag-gold">+200 XP</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="goOb(4)">Estos son mis hábitos →</button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="ob-screen" id="ob4" style="display:none">
+    <div class="step-dots">
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-long"></div>
+      <div class="step-dot w-short"></div>
+    </div>
+    <div class="ob-step">Paso 4 de 5</div>
+    <div class="ob-title">El sistema de puntos</div>
+    <div class="ob-sub">Cada acción suma XP en 5 áreas. El objetivo no es perfección — es consistencia.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">💪</span>
+        <div style="flex:1"><span style="font-weight:600">Cuerpo</span> <span style="font-size:12px;color:var(--text2)">— Sueño, gimnasio, alimentación</span></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--red)"></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">🧠</span>
+        <div style="flex:1"><span style="font-weight:600">Mente</span> <span style="font-size:12px;color:var(--text2)">— Aprendizaje y ejecución de proyectos</span></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--blue)"></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">🌊</span>
+        <div style="flex:1"><span style="font-weight:600">Emoción</span> <span style="font-size:12px;color:var(--text2)">— Regulación, pausas conscientes</span></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--violet)"></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">🌱</span>
+        <div style="flex:1"><span style="font-weight:600">Relaciones</span> <span style="font-size:12px;color:var(--text2)">— Tiempo de calidad, compromisos</span></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:24px">💎</span>
+        <div style="flex:1"><span style="font-weight:600">Finanzas</span> <span style="font-size:12px;color:var(--text2)">— Presupuesto, ahorro, decisiones</span></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--gold)"></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="goOb(5)">Entendido →</button>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="ob-screen" id="ob5" style="display:none">
+    <div class="step-dots">
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-short"></div>
+      <div class="step-dot w-long"></div>
+    </div>
+    <div class="ob-step">Paso 5 de 5</div>
+    <div class="ob-title">Listo para activar el sistema</div>
+    <div class="ob-sub">Tu racha comienza hoy. El sistema va a diseñar tu entorno antes de que necesites fuerza de voluntad.</div>
+    <div style="background:var(--sop-dim);border:1px solid var(--border2);border-radius:var(--r2);padding:20px;margin-bottom:20px">
+      <div style="font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Tu identidad</div>
+      <div style="font-size:14px;color:var(--text);line-height:1.6;font-style:italic" id="identity-display">"Soy una persona saludable, disciplinada y que ejecuta más de lo que consume."</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:16px;margin-bottom:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span class="card-label">Nivel inicial</span>
+        <span class="level-badge">Lv. 1 — Principiante</span>
+      </div>
+      <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:1%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px">
+        <span style="font-size:11px;color:var(--text3)">0 XP</span>
+        <span style="font-size:11px;color:var(--text3)">2.500 XP → Lv. 2</span>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary" onclick="activateSOP()" style="font-size:16px;padding:18px">⚡ Activar SOP</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════ -->
+<div id="main" style="display:none;height:100%;flex-direction:column;position:relative">
+
+  <!-- ── HOME ── -->
+  <div class="screen active" id="s-home">
+    <div class="home-hero">
+      <div style="font-size:13px;color:var(--text2);margin-bottom:4px">Buenos días,</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700" id="h-name">Cristian 👋</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+        <span class="level-badge" id="h-level">Lv. 1</span>
+        <span style="font-size:12px;color:var(--text2)" id="h-xp-txt">0 / 2.500 XP</span>
+      </div>
+      <div class="xp-bar-wrap" style="margin-top:8px"><div class="xp-bar-fill" id="h-xp-bar" style="width:1%"></div></div>
+    </div>
+
+    <!-- AXIS -->
+    <div class="axis-bubble">
+      <div class="axis-header">
+        <div class="axis-avatar">AX</div>
+        <div class="axis-name">AXIS — Coach</div>
+        <span class="tag tag-sop" style="margin-left:auto;font-size:10px">IA activa</span>
+      </div>
+      <div class="axis-text" id="h-axis-msg">Bienvenido al sistema. Hoy comienza tu racha. El checklist nocturno es el hábito más importante: complétalo esta noche y mañana el sistema trabaja por ti.</div>
+    </div>
+
+    <!-- STREAK CARD -->
+    <div class="card card-accent">
+      <div class="card-row" style="margin-bottom:16px">
+        <div>
+          <div class="card-label" style="margin-bottom:6px">Racha Maestra</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:30px" id="h-flame">🔥</span>
+            <div>
+              <span style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700" id="h-streak">1</span>
+              <span style="font-size:13px;color:var(--text2);margin-left:4px">días</span>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="card-label" style="margin-bottom:6px">XP hoy</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--gold)" id="h-today-xp">0</div>
+        </div>
+      </div>
+      <div class="card-label" style="margin-bottom:8px">Esta semana</div>
+      <div class="week-grid" id="week-grid"></div>
+    </div>
+
+    <!-- AREAS -->
+    <div class="section-label">Áreas de vida</div>
+    <div class="areas-row" id="home-areas-row"></div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="section-label">Acciones rápidas</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:4px">
+      <button class="btn btn-secondary" onclick="nav('habitos')" style="height:68px;flex-direction:column;gap:5px">
+        <span style="font-size:22px">✅</span><span style="font-size:12px">Hábitos de hoy</span>
+      </button>
+      <button class="btn btn-secondary" onclick="nav('nocturno')" style="height:68px;flex-direction:column;gap:5px">
+        <span style="font-size:22px">🌙</span><span style="font-size:12px">Checklist noche</span>
+      </button>
+      <button class="btn btn-secondary" onclick="showStop()" style="height:68px;flex-direction:column;gap:5px">
+        <span style="font-size:22px">⏸️</span><span style="font-size:12px">Protocolo STOP</span>
+      </button>
+      <button class="btn btn-secondary" onclick="nav('ie')" style="height:68px;flex-direction:column;gap:5px">
+        <span style="font-size:22px">🌊</span><span style="font-size:12px">Estado emocional</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── HABITOS ── -->
+  <div class="screen" id="s-habitos">
+    <div class="screen-header">
+      <div class="screen-title">Hábitos de hoy</div>
+      <div class="screen-sub" id="hab-sub">0 de 5 completados</div>
+    </div>
+    <div class="axis-bubble">
+      <div class="axis-header"><div class="axis-avatar">AX</div><div class="axis-name">AXIS</div></div>
+      <div class="axis-text" id="hab-axis">Cada hábito completado es un voto por tu identidad. La versión mínima (~) también cuenta — la racha se mantiene.</div>
+    </div>
+    <div class="section-label">Hábitos principales</div>
+    <div id="habits-list"></div>
+    <div class="section-label" style="margin-top:8px">¿Día muy difícil?</div>
+    <div class="card" style="background:rgba(255,107,53,.08);border-color:rgba(255,107,53,.2)">
+      <div style="font-size:14px;font-weight:700;color:var(--orange);margin-bottom:6px">🛡️ Modo Supervivencia</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:14px">Activa versiones mínimas de todos los hábitos. El objetivo de hoy no es avanzar — es no perder lo ganado. La racha se mantiene.</div>
+      <button class="btn btn-sm" style="background:var(--orange);color:#fff;border:none" onclick="survival()">Activar Modo Supervivencia</button>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- ── NOCTURNO ── -->
+  <div class="screen" id="s-nocturno">
+    <div class="screen-header">
+      <div class="screen-title">Checklist Nocturno</div>
+      <div class="screen-sub">Diseña el éxito de mañana esta noche</div>
+    </div>
+    <div class="axis-bubble">
+      <div class="axis-header"><div class="axis-avatar">AX</div><div class="axis-name">AXIS</div></div>
+      <div class="axis-text">Este checklist es el hábito ancla del sistema. Cada item que configures esta noche elimina una decisión de mañana — y las decisiones mañana cuestan energía que necesitas para ejecutar.</div>
+    </div>
+
+    <div class="section-label">Entrenamiento de mañana</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px;margin-bottom:16px">
+      <button class="btn btn-secondary btn-sm" id="wk-fuerza" onclick="pickWorkout('Fuerza + Piernas 🏋️',this)" style="height:60px;flex-direction:column;gap:4px">
+        <span style="font-size:20px">🏋️</span><span style="font-size:12px">Fuerza</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" id="wk-cardio" onclick="pickWorkout('Cardio — 8km 🏃',this)" style="height:60px;flex-direction:column;gap:4px">
+        <span style="font-size:20px">🏃</span><span style="font-size:12px">Cardio</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" id="wk-hibrido" onclick="pickWorkout('Híbrido — 30m fuerza + 5km ⚡',this)" style="height:60px;flex-direction:column;gap:4px">
+        <span style="font-size:20px">⚡</span><span style="font-size:12px">Híbrido</span>
+      </button>
+      <button class="btn btn-secondary btn-sm" id="wk-descanso" onclick="pickWorkout('Descanso activo 😴',this)" style="height:60px;flex-direction:column;gap:4px">
+        <span style="font-size:20px">😴</span><span style="font-size:12px">Descanso</span>
+      </button>
+    </div>
+
+    <div class="section-label">Plan de mañana</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r2);margin:0 16px 16px;overflow:hidden">
+      <div class="check-item" id="ci-1" onclick="chk('ci-1',40,'Cuerpo','Entrenamiento configurado')">
+        <div class="check-box">✓</div>
+        <div>
+          <div class="check-text">Tipo de entrenamiento decidido</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px" id="wk-chosen">Sin seleccionar arriba</div>
+        </div>
+      </div>
+      <div class="check-item" id="ci-2" onclick="chk('ci-2',30,'Cuerpo','Plan de alimentación listo')">
+        <div class="check-box">✓</div>
+        <div class="check-text">Plan de alimentación mañana</div>
+      </div>
+      <div class="check-item" id="ci-3" onclick="chk('ci-3',20,'Cuerpo','Ropa lista')">
+        <div class="check-box">✓</div>
+        <div class="check-text">Ropa del gimnasio lista</div>
+      </div>
+      <div class="check-item" id="ci-4" onclick="chk('ci-4',20,'Mente','Agenda revisada')">
+        <div class="check-box">✓</div>
+        <div class="check-text">Agenda del día revisada</div>
+      </div>
+      <div class="check-item" id="ci-5" onclick="chk('ci-5',20,'Cuerpo','Alarma configurada')">
+        <div class="check-box">✓</div>
+        <div class="check-text">Alarma configurada (5:25 AM)</div>
+      </div>
+    </div>
+
+    <div class="section-label">Reflexión del día</div>
+    <div style="padding:0 16px;margin-bottom:16px">
+      <textarea class="sop-input" id="reflection" rows="3" placeholder="¿Cuál fue el mejor momento del hoy?&#10;¿Qué harías diferente?" style="resize:none"></textarea>
+    </div>
+
+    <div style="padding:0 16px">
+      <button class="btn btn-primary" onclick="finishChecklist()" id="btn-checklist">
+        🌙 Completar checklist — +150 XP
+      </button>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- ── IE ── -->
+  <div class="screen" id="s-ie">
+    <div class="screen-header">
+      <div class="screen-title">Inteligencia Emocional</div>
+      <div class="screen-sub" id="ie-sub">¿Cómo estás ahora?</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label" style="margin-bottom:14px">Estado actual</div>
+      <div class="emo-scale" id="emo-main">
+        <button class="emo-btn" onclick="logEmo(this,'😡','Enojado',1)">😡</button>
+        <button class="emo-btn" onclick="logEmo(this,'😤','Frustrado',2)">😤</button>
+        <button class="emo-btn" onclick="logEmo(this,'😐','Neutral',3)">😐</button>
+        <button class="emo-btn" onclick="logEmo(this,'🙂','Bien',4)">🙂</button>
+        <button class="emo-btn" onclick="logEmo(this,'😄','Excelente',5)">😄</button>
+      </div>
+      <div style="font-size:12px;color:var(--text2);text-align:center;margin-top:10px" id="emo-lbl">Selecciona cómo te sientes</div>
+    </div>
+
+    <div class="section-label">Si algo lo detonó...</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px;margin-bottom:16px" id="triggers-row">
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'💼 Trabajo')">💼 Trabajo</button>
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'🤝 Cliente')">🤝 Cliente</button>
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'🐾 Mascotas')">🐾 Mascotas</button>
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'💑 Pareja')">💑 Pareja</button>
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'😴 Cansancio')">😴 Cansancio</button>
+      <button class="tag tag-sop" style="cursor:pointer" onclick="logTrigger(this,'❓ Sin razón')">❓ Sin razón</button>
+    </div>
+
+    <div class="section-label">Herramientas</div>
+    <div class="card" style="cursor:pointer" onclick="showStop()">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:32px">⏸️</span>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px">Protocolo STOP</div>
+          <div style="font-size:12px;color:var(--text2)">Respiración guiada · 90 segundos · Activa el córtex prefrontal</div>
+        </div>
+        <span class="tag tag-violet">+80 XP</span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:32px">🤔</span>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px">Reencuadre guiado</div>
+          <div style="font-size:12px;color:var(--text2)">"¿Qué haría mi mejor versión ahora?"</div>
+        </div>
+        <button class="tag tag-sop" style="cursor:pointer;border:none" onclick="reframe()">Ver</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:32px">🌬️</span>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px">Box Breathing</div>
+          <div style="font-size:12px;color:var(--text2)">4 inhala · 4 retén · 4 exhala · 4 espera</div>
+        </div>
+        <button class="tag tag-green" style="cursor:pointer;border:none" onclick="toast('Box breathing iniciado 🌬️','',40,'Emocion')">Iniciar</button>
+      </div>
+    </div>
+
+    <div class="section-label">Registro de hoy</div>
+    <div id="emo-log"></div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- ── BUDGET ── -->
+  <div class="screen" id="s-budget">
+    <div class="screen-header">
+      <div class="screen-title">Presupuesto</div>
+      <div class="screen-sub">Comida fuera de casa</div>
+    </div>
+
+    <div class="card card-accent" style="text-align:center">
+      <div class="budget-ring-wrap">
+        <svg viewBox="0 0 170 170">
+          <circle fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" cx="85" cy="85" r="68"/>
+          <circle id="b-ring" fill="none" stroke="#FFD700" stroke-width="14" stroke-linecap="round" cx="85" cy="85" r="68" style="stroke-dasharray:427.3;stroke-dashoffset:427.3;transition:stroke-dashoffset .8s,stroke .4s"/>
+        </svg>
+        <div class="budget-center">
+          <div class="budget-amt" id="b-remaining" style="color:var(--gold)">100k</div>
+          <div class="budget-lbl">COP restantes</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-around;padding-top:4px">
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700" id="b-spent">0k</div><div style="font-size:11px;color:var(--text2)">Gastado</div></div>
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--gold)">100k</div><div style="font-size:11px;color:var(--text2)">Meta semanal</div></div>
+        <div><div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--green)" id="b-saved">0k</div><div style="font-size:11px;color:var(--text2)">Acumulado</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Registrar gasto</div>
+    <div style="padding:0 16px;display:flex;gap:8px;margin-bottom:10px">
+      <input class="sop-input" type="number" id="spend-input" placeholder="Monto en COP" style="flex:1;font-size:16px">
+      <button class="btn btn-primary btn-sm" onclick="addSpend()">+ Agregar</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px;margin-bottom:16px">
+      <button class="btn btn-secondary btn-sm" onclick="quickSpend(12000,'Café/snack')">☕ Café — 12k</button>
+      <button class="btn btn-secondary btn-sm" onclick="quickSpend(25000,'Almuerzo')">🍱 Almuerzo — 25k</button>
+      <button class="btn btn-secondary btn-sm" onclick="quickSpend(38000,'Restaurante')">🍽️ Rest. — 38k</button>
+      <button class="btn btn-secondary btn-sm" onclick="quickSpend(55000,'Cena/especial')">🌮 Especial — 55k</button>
+    </div>
+
+    <div class="section-label">Historial esta semana</div>
+    <div id="b-log" style="padding:0 16px"></div>
+
+    <div class="card" style="background:rgba(46,213,115,.05);border-color:rgba(46,213,115,.2)">
+      <div class="card-label" style="margin-bottom:8px;color:var(--green)">🏦 Saldo acumulado</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--green)" id="b-cumulative">+0k COP</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:6px">El saldo no gastado cada semana se acumula para las siguientes</div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- ── PROGRESO ── -->
+  <div class="screen" id="s-progreso">
+    <div class="screen-header">
+      <div class="screen-title">Mi progreso</div>
+      <div class="screen-sub">Sistema Operativo Personal</div>
+    </div>
+
+    <div class="card card-accent">
+      <div class="card-row" style="margin-bottom:10px">
+        <div>
+          <div class="card-label" style="margin-bottom:6px">Tu nivel</div>
+          <span class="level-badge" style="font-size:13px;padding:5px 14px" id="p-level">Lv.1 Principiante</span>
+        </div>
+        <div style="text-align:right">
+          <div class="card-label" style="margin-bottom:6px">XP Total</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--gold)" id="p-xp">0</div>
+        </div>
+      </div>
+      <div class="xp-bar-wrap"><div class="xp-bar-fill" id="p-xp-bar" style="width:1%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px">
+        <span style="font-size:11px;color:var(--text3)" id="p-xp-label">0 / 2.500 XP</span>
+        <span style="font-size:11px;color:var(--text3)" id="p-xp-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val" id="p-streak">1</div><div class="stat-label">Racha actual 🔥</div></div>
+      <div class="stat-card"><div class="stat-val" id="p-txp">0</div><div class="stat-label">XP hoy ⚡</div></div>
+      <div class="stat-card"><div class="stat-val" id="p-hdone">0</div><div class="stat-label">Hábitos completados</div></div>
+      <div class="stat-card"><div class="stat-val" id="p-elog">0</div><div class="stat-label">Registros IE 🌊</div></div>
+    </div>
+
+    <div class="section-label">Por área</div>
+    <div id="p-areas"></div>
+
+    <div class="section-label" style="margin-top:4px">Misiones semanales</div>
+    <div class="mission-card">
+      <div class="card-row">
+        <div><div style="font-size:13px;font-weight:600">🏋️ 3 entrenamientos esta semana</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Antes de las 7 AM</div></div>
+        <span class="tag tag-gold">+500 XP</span>
+      </div>
+      <div class="mission-bar-bg"><div class="mission-bar-fill" id="m-gym" style="width:0%;background:var(--red)"></div></div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px" id="m-gym-lbl">0 de 3</div>
+    </div>
+    <div class="mission-card">
+      <div class="card-row">
+        <div><div style="font-size:13px;font-weight:600">⏸️ Protocolo STOP 5 veces</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Esta semana</div></div>
+        <span class="tag tag-gold">+500 XP</span>
+      </div>
+      <div class="mission-bar-bg"><div class="mission-bar-fill" id="m-stop" style="width:0%;background:var(--violet)"></div></div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px" id="m-stop-lbl">0 de 5</div>
+    </div>
+    <div class="mission-card">
+      <div class="card-row">
+        <div><div style="font-size:13px;font-weight:600">💰 Dentro del presupuesto</div><div style="font-size:11px;color:var(--text2);margin-top:2px">Los 7 días de la semana</div></div>
+        <span class="tag tag-gold">+500 XP</span>
+      </div>
+      <div class="mission-bar-bg"><div class="mission-bar-fill" id="m-budget" style="width:0%;background:var(--gold)"></div></div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px" id="m-budget-lbl">Pendiente</div>
+    </div>
+
+    <div class="section-label" style="margin-top:4px">Logros</div>
+    <div id="p-logros"></div>
+    <div style="height:16px"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" onclick="nav('home')" id="n-home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+    <button class="nav-btn" onclick="nav('habitos')" id="n-habitos"><span class="nav-icon">✅</span><span class="nav-label">Hábitos</span></button>
+    <button class="nav-btn" onclick="nav('nocturno')" id="n-nocturno"><span class="nav-icon">🌙</span><span class="nav-label">Noche</span></button>
+    <button class="nav-btn" onclick="nav('budget')" id="n-budget"><span class="nav-icon">💰</span><span class="nav-label">Budget</span></button>
+    <button class="nav-btn" onclick="nav('progreso')" id="n-progreso"><span class="nav-icon">📊</span><span class="nav-label">Progreso</span></button>
+  </nav>
+</div>
+
+</div><!-- .app -->
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const S = {
+  xp:0, streak:1, todayXP:0,
+  habits:{}, checklist:{}, workout:null,
+  emotions:[], triggers:[],
+  stopCount:0, habitsDone:0, emoLogs:0, survivalUsed:false,
+  budget:{ spent:0, max:100000, log:[], cumulative:0 },
+  areas:{ Cuerpo:0, Mente:0, Emocion:0, Relaciones:0, Finanzas:0 },
+  gymThisWeek:0, identity:''
+};
+
+const HABITS = [
+  {id:'wake', name:'Levantada Temprana', sub:'Antes de las 6:30 AM', icon:'⏰', bg:'rgba(255,71,87,.15)', xp:100, xpMin:50, area:'Cuerpo'},
+  {id:'gym',  name:'Entrenamiento',      sub:'Fuerza, cardio o híbrido', icon:'🏋️', bg:'rgba(255,71,87,.15)', xp:150, xpMin:80, area:'Cuerpo'},
+  {id:'door', name:'Protocolo Llegada',  sub:'Transición emocional 6 PM', icon:'🚪', bg:'rgba(168,85,247,.15)', xp:80, xpMin:40, area:'Emocion'},
+  {id:'night',name:'Checklist Nocturno', sub:'Plan del día siguiente',    icon:'🌙', bg:'rgba(108,99,255,.2)', xp:150, xpMin:70, area:'Mente'},
+  {id:'food', name:'Presupuesto Comida', sub:'Dentro de 100k COP esta semana', icon:'💰', bg:'rgba(255,215,0,.12)', xp:60, xpMin:30, area:'Finanzas'}
+];
+
+const LEVELS = [
+  {n:1,name:'Principiante',max:2500},
+  {n:2,name:'Constante',   max:10000},
+  {n:3,name:'Disciplinado',max:35000},
+  {n:4,name:'Imparable',   max:80000},
+  {n:5,name:'Referente',   max:150000},
+  {n:6,name:'Sistema Operativo', max:999999}
+];
+
+const AXIS = [
+  "Bienvenido al sistema. El checklist nocturno es el hábito más importante: complétalo esta noche.",
+  "Tu racha sigue activa. Recuerda: la versión mínima cuenta tanto como la completa.",
+  "Llevas varios días en racha. Ya no estás intentando cambiar — ya estás cambiando.",
+  "El sistema detecta que puedes estar bajo presión. Hoy el objetivo es no perder lo ganado.",
+  "Cada hábito completado es un voto por la persona que quieres ser. Sigues votando."
+];
+
+const REFRAMES = [
+  '"¿Qué haría tu mejor versión ahora mismo?"',
+  '"En 30 minutos esto se verá diferente. ¿Qué decides hacer?"',
+  '"Este momento no define tu día. Tú sí."',
+  '"El estrés es información, no una orden. ¿Qué te está diciendo?"',
+  '"Antes de reaccionar: respira, observa, elige."'
+];
+
+// ─── LEVEL ───────────────────────────────────────────────────────────────────
+function getLevel(xp) {
+  return LEVELS.find(l => xp < l.max) || LEVELS[LEVELS.length-1];
+}
+function levelPct(xp) {
+  const l = getLevel(xp);
+  const prev = LEVELS[LEVELS.indexOf(l)-1];
+  const base = prev ? prev.max : 0;
+  return Math.min(100, Math.round(((xp - base) / (l.max - base)) * 100));
+}
+
+// ─── XP ──────────────────────────────────────────────────────────────────────
+function addXP(amount, area) {
+  S.xp += amount;
+  S.todayXP += amount;
+  if (area && S.areas[area] !== undefined) S.areas[area] += amount;
+  updateHomeUI();
+  save();
+}
+
+function floatXP(amount) {
+  const el = document.createElement('div');
+  el.className = 'xp-float';
+  el.textContent = '+' + amount + ' XP';
+  el.style.cssText = 'left:' + (60 + Math.random()*200) + 'px;top:45%';
+  document.getElementById('app').appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg, icon='⚡', xp=0, area=null) {
+  if (xp > 0) { addXP(xp, area); floatXP(xp); }
+  document.getElementById('toast-icon').textContent = icon || '⚡';
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-xp').textContent = xp > 0 ? '+' + xp + ' XP' : '';
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── NAV ─────────────────────────────────────────────────────────────────────
+function nav(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const s = document.getElementById('s-' + name);
+  const n = document.getElementById('n-' + name);
+  if (s) s.classList.add('active');
+  if (n) n.classList.add('active');
+  if (name === 'habitos') renderHabits();
+  if (name === 'progreso') renderProgress();
+  if (name === 'budget') renderBudget();
+  if (name === 'ie') renderEmoLog();
+  if (name === 'home') updateHomeUI();
+}
+
+// ─── ONBOARDING ──────────────────────────────────────────────────────────────
+function goOb(n) {
+  for (let i=1;i<=5;i++) {
+    const el = document.getElementById('ob'+i);
+    if (el) el.style.display = i===n ? 'flex' : 'none';
+  }
+  if (n === 5) {
+    const inp = document.getElementById('identity-input');
+    const disp = document.getElementById('identity-display');
+    if (inp && inp.value.trim() && disp) {
+      S.identity = inp.value.trim();
+      disp.textContent = '"' + S.identity + '"';
+    }
+  }
+}
+
+function activateSOP() {
+  document.getElementById('onboarding').style.display = 'none';
+  const main = document.getElementById('main');
+  main.style.display = 'flex';
+  main.style.flexDirection = 'column';
+  main.style.height = '100%';
+  main.style.position = 'relative';
+  buildWeekGrid();
+  buildAreasRow();
+  renderHabits();
+  updateHomeUI();
+  save();
+  toast('Sistema activado ⚡ Racha iniciada — Día 1', '⚡', 50, 'Mente');
+}
+
+// ─── HOME UI ─────────────────────────────────────────────────────────────────
+function updateHomeUI() {
+  const lv = getLevel(S.xp);
+  const pct = levelPct(S.xp);
+  el('h-level').textContent = 'Lv. ' + lv.n;
+  el('h-xp-txt').textContent = S.xp.toLocaleString() + ' / ' + lv.max.toLocaleString() + ' XP';
+  el('h-xp-bar').style.width = pct + '%';
+  el('h-streak').textContent = S.streak;
+  el('h-today-xp').textContent = S.todayXP;
+  el('h-flame').textContent = S.streak >= 30 ? '🔥🔥' : S.streak >= 7 ? '🔥' : S.streak >= 3 ? '🔥' : '🕯️';
+  const axIdx = Math.min(AXIS.length-1, Math.floor(S.xp / 300));
+  el('h-axis-msg').textContent = AXIS[axIdx];
+  updateAreaRings();
+}
+
+function el(id) { return document.getElementById(id); }
+
+function buildWeekGrid() {
+  const days = ['L','M','X','J','V','S','D'];
+  const today = new Date().getDay();
+  const todayIdx = today === 0 ? 6 : today - 1;
+  const states = ['done','done','partial','done','done','empty','today'];
+  el('week-grid').innerHTML = days.map((d,i) => {
+    const cls = i === todayIdx ? 'today' : states[i] || 'empty';
+    const icon = cls==='done'?'✓':cls==='partial'?'~':cls==='today'?d:'-';
+    return `<div class="day-cell"><div class="day-name">${d}</div><div class="day-dot ${cls}">${icon}</div></div>`;
+  }).join('');
+}
+
+function buildAreasRow() {
+  const defs = [
+    {id:'Cuerpo',    icon:'💪', color:'#FF4757'},
+    {id:'Mente',     icon:'🧠', color:'#3742FA'},
+    {id:'Emocion',   icon:'🌊', color:'#A855F7'},
+    {id:'Relaciones',icon:'🌱', color:'#2ED573'},
+    {id:'Finanzas',  icon:'💎', color:'#FFD700'}
+  ];
+  const circ = 125.6;
+  el('home-areas-row').innerHTML = defs.map(a =>
+    `<div class="area-dot">
+      <div class="area-ring">
+        <svg viewBox="0 0 48 48"><circle class="area-ring-bg" cx="24" cy="24" r="20"/><circle class="area-ring-fill" id="ring-${a.id}" cx="24" cy="24" r="20" stroke="${a.color}" style="stroke-dasharray:${circ};stroke-dashoffset:${circ}"/></svg>
+        <div class="area-icon-center">${a.icon}</div>
+      </div>
+      <div class="area-name">${a.id}</div>
+    </div>`
+  ).join('');
+}
+
+function updateAreaRings() {
+  const circ = 125.6;
+  Object.entries(S.areas).forEach(([k,v]) => {
+    const ring = el('ring-' + k);
+    if (ring) ring.style.strokeDashoffset = circ * (1 - Math.min(1, v / 1000));
+  });
+}
+
+// ─── HABITS ──────────────────────────────────────────────────────────────────
+function renderHabits() {
+  const done = Object.values(S.habits).filter(Boolean).length;
+  const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const sub = el('hab-sub');
+  if (sub) sub.textContent = days[new Date().getDay()] + ' · ' + done + ' de 5 completados';
+
+  if (done >= 3) {
+    const axEl = el('hab-axis');
+    if (axEl) axEl.textContent = 'Llevas ' + done + ' de 5 hábitos completados hoy. Sigue — estás construyendo tu sistema.';
+  }
+
+  const list = el('habits-list');
+  if (!list) return;
+  list.innerHTML = HABITS.map(h => {
+    const state = S.habits[h.id];
+    const isDone = state === 'done';
+    const isMin  = state === 'min';
+    return `<div class="habit-item ${isDone?'done':''} ${isMin?'min':''}">
+      <div class="habit-icon" style="background:${h.bg}">${h.icon}</div>
+      <div class="habit-info">
+        <div class="habit-name">${h.name}</div>
+        <div class="habit-sub">${h.sub}</div>
+        ${isDone ? `<span class="tag tag-green" style="margin-top:5px;font-size:10px">✓ Completado · +${h.xp} XP</span>` : ''}
+        ${isMin  ? `<span class="tag tag-gold"  style="margin-top:5px;font-size:10px">~ Mínima · +${h.xpMin} XP</span>` : ''}
+      </div>
+      ${!state ? `
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <button onclick="doHabit('${h.id}','done')" style="width:38px;height:38px;border-radius:10px;background:var(--green);border:none;color:#fff;font-size:16px;cursor:pointer">✓</button>
+          <button onclick="doHabit('${h.id}','min')" style="width:38px;height:38px;border-radius:10px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.3);color:var(--gold);font-size:14px;cursor:pointer">~</button>
+        </div>` :
+        `<div style="width:32px;height:32px;border-radius:50%;background:${isDone?'var(--green)':'var(--gold)'};display:flex;align-items:center;justify-content:center;color:${isDone?'#fff':'#000'};font-size:14px">${isDone?'✓':'~'}</div>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function doHabit(id, type) {
+  if (S.habits[id]) return;
+  const h = HABITS.find(x => x.id === id);
+  S.habits[id] = type;
+  S.habitsDone++;
+  if (h.id === 'gym' && type === 'done') S.gymThisWeek++;
+  const xp = type === 'done' ? h.xp : h.xpMin;
+  addXP(xp, h.area);
+  floatXP(xp);
+  toast(type==='done' ? h.name + ' completado ✓' : 'Versión mínima — racha activa 🛡️', type==='done'?'✅':'🛡️', 0);
+  renderHabits();
+  save();
+}
+
+function survival() {
+  if (S.survivalUsed) { toast('Modo Supervivencia ya fue usado hoy','🛡️',0); return; }
+  S.survivalUsed = true;
+  HABITS.forEach(h => {
+    if (!S.habits[h.id]) {
+      S.habits[h.id] = 'min';
+      S.habitsDone++;
+      addXP(h.xpMin, h.area);
+    }
+  });
+  addXP(250, null);
+  floatXP(250);
+  toast('Modo Supervivencia activado — Racha protegida 🛡️ +250 XP de Resiliencia','🛡️',0);
+  renderHabits();
+  save();
+}
+
+// ─── CHECKLIST ───────────────────────────────────────────────────────────────
+function pickWorkout(name, btn) {
+  document.querySelectorAll('[id^="wk-"]').forEach(b => {
+    b.style.background = '';
+    b.style.borderColor = '';
+    b.style.color = '';
+  });
+  btn.style.background = 'var(--sop-dim)';
+  btn.style.borderColor = 'var(--sop)';
+  btn.style.color = 'var(--sop2)';
+  S.workout = name;
+  const wkc = el('wk-chosen');
+  if (wkc) wkc.textContent = name;
+  toast('Entrenamiento elegido: ' + name, '⚡', 0);
+}
+
+function chk(id, xp, area, msg) {
+  if (S.checklist[id]) return;
+  S.checklist[id] = true;
+  const item = document.getElementById(id);
+  if (item) item.classList.add('checked');
+  addXP(xp, area);
+  floatXP(xp);
+  toast(msg, '✓', 0);
+}
+
+function finishChecklist() {
+  if (S.habits['night']) { toast('Ya completaste el checklist esta noche','🌙',0); return; }
+  S.habits['night'] = 'done';
+  S.habitsDone++;
+  addXP(150, 'Mente');
+  floatXP(150);
+  toast('Checklist completado 🌙 Mañana el sistema trabaja por ti. +150 XP','🌙',0);
+  const btn = el('btn-checklist');
+  if (btn) { btn.textContent = '✓ Completado'; btn.style.background = 'var(--green)'; btn.disabled = true; }
+  renderHabits();
+  save();
+}
+
+// ─── STOP PROTOCOL ───────────────────────────────────────────────────────────
+let breathTimer = null;
+
+function showStop() {
+  const overlay = el('stop-overlay');
+  overlay.classList.add('show');
+  el('stop-emotions').style.display = 'none';
+  el('stop-done').style.display = 'none';
+  el('stop-skip-btn').style.display = 'flex';
+  el('stop-title').textContent = 'Inhala...';
+  el('stop-desc').textContent = 'Llena los pulmones lentamente — 4 segundos';
+  const dot = el('breath-dot');
+  dot.className = 'breath-dot';
+  void dot.offsetWidth;
+  dot.classList.add('expand');
+
+  clearTimeout(breathTimer);
+  breathTimer = setTimeout(() => {
+    el('stop-title').textContent = 'Retén...';
+    el('stop-desc').textContent = 'Mantén el aire — 4 segundos';
+    breathTimer = setTimeout(() => {
+      el('stop-title').textContent = 'Exhala...';
+      el('stop-desc').textContent = 'Suelta el aire despacio — 6 segundos';
+      const d = el('breath-dot');
+      d.className = 'breath-dot';
+      void d.offsetWidth;
+      d.classList.add('contract');
+      breathTimer = setTimeout(() => {
+        el('stop-title').textContent = '¿Qué sientes ahora?';
+        el('stop-desc').textContent = 'La pausa activó tu córtex prefrontal';
+        el('stop-emotions').style.display = 'block';
+      }, 6000);
+    }, 4000);
+  }, 4000);
+}
+
+function stopSelectEmo(btn, emoji, label) {
+  document.querySelectorAll('#stop-overlay .emo-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  S.stopCount++;
+  S.emoLogs++;
+  addXP(80, 'Emocion');
+  floatXP(80);
+  setTimeout(() => {
+    el('stop-emotions').style.display = 'none';
+    el('stop-done').style.display = 'block';
+    el('stop-skip-btn').style.display = 'none';
+    S.emotions.push({emoji, label, intensity: label==='Bien'?5:label==='Neutral'?3:1, time: now()});
+    save();
+  }, 500);
+}
+
+function closeStop() {
+  clearTimeout(breathTimer);
+  el('stop-overlay').classList.remove('show');
+  const dot = el('breath-dot');
+  if (dot) { dot.className = 'breath-dot'; }
+}
+
+// ─── EMOTION ─────────────────────────────────────────────────────────────────
+function logEmo(btn, emoji, label, intensity) {
+  document.querySelectorAll('#emo-main .emo-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  el('emo-lbl').textContent = label;
+  S.emotions.push({emoji, label, intensity, time: now()});
+  S.emoLogs++;
+  addXP(50, 'Emocion');
+  floatXP(50);
+  toast('Estado registrado: ' + label, emoji, 0);
+  renderEmoLog();
+  if (intensity <= 2) {
+    setTimeout(() => toast('Intensidad alta — ¿activamos el Protocolo STOP?', '⏸️', 0), 1200);
+  }
+  save();
+}
+
+function logTrigger(btn, trigger) {
+  btn.style.background = 'var(--sop)';
+  btn.style.color = '#fff';
+  S.triggers.push({trigger, time: now()});
+  addXP(20, 'Emocion');
+  toast('Detonante registrado: ' + trigger, '📝', 0);
+  save();
+}
+
+function reframe() {
+  const msg = REFRAMES[Math.floor(Math.random() * REFRAMES.length)];
+  toast(msg, '🤔', 0);
+}
+
+function renderEmoLog() {
+  const log = el('emo-log');
+  if (!log) return;
+  if (!S.emotions.length) {
+    log.innerHTML = '<div style="padding:16px;text-align:center;font-size:13px;color:var(--text3)">Sin registros hoy. Selecciona tu estado arriba.</div>';
+    return;
+  }
+  log.innerHTML = [...S.emotions].reverse().map(e =>
+    `<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)">
+      <span style="font-size:24px">${e.emoji}</span>
+      <div style="flex:1"><div style="font-weight:600;font-size:13px">${e.label}</div><div style="font-size:11px;color:var(--text2)">${e.time}</div></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:${e.intensity>=4?'var(--green)':e.intensity===3?'var(--gold)':'var(--red)'}"></div>
+    </div>`
+  ).join('');
+}
+
+// ─── BUDGET ──────────────────────────────────────────────────────────────────
+function addSpend() {
+  const inp = el('spend-input');
+  const amt = parseInt(inp.value);
+  if (!amt || amt <= 0) { toast('Ingresa un monto válido','⚠️',0); return; }
+  inp.value = '';
+  quickSpend(amt, 'Gasto manual');
+}
+
+function quickSpend(amt, label) {
+  S.budget.spent += amt;
+  S.budget.log.push({amt, label, time: now()});
+  const rem = Math.max(0, S.budget.max - S.budget.spent);
+  if (S.budget.spent > S.budget.max) {
+    toast('Presupuesto superado en ' + Math.round((S.budget.spent - S.budget.max)/1000) + 'k COP ⚠️', '⚠️', 0);
+  } else {
+    toast(label + ' — quedan ' + Math.round(rem/1000) + 'k COP', '💰', 0);
+  }
+  renderBudget();
+  save();
+}
+
+function renderBudget() {
+  const spent = S.budget.spent;
+  const max = S.budget.max;
+  const rem = Math.max(0, max - spent);
+  const pct = Math.min(1, spent / max);
+  const circ = 427.3;
+
+  const ring = el('b-ring');
+  if (ring) {
+    ring.style.strokeDashoffset = circ * (1 - pct);
+    ring.setAttribute('stroke', pct >= 1 ? '#FF4757' : pct >= .75 ? '#FF6B35' : '#FFD700');
+  }
+  const fmt = v => Math.round(v/1000) + 'k';
+  if (el('b-remaining')) el('b-remaining').textContent = fmt(rem);
+  if (el('b-spent'))     el('b-spent').textContent = fmt(spent);
+  if (el('b-saved'))     el('b-saved').textContent = fmt(rem);
+  if (el('b-cumulative')) el('b-cumulative').textContent = '+' + fmt(S.budget.cumulative) + ' COP';
+
+  const log = el('b-log');
+  if (log) {
+    if (!S.budget.log.length) {
+      log.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:16px 0">Sin gastos registrados esta semana.</div>';
+    } else {
+      log.innerHTML = [...S.budget.log].reverse().map(s =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:13px;font-weight:600">${s.label}</div><div style="font-size:11px;color:var(--text2)">${s.time}</div></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:${S.budget.spent>max?'var(--red)':'var(--text)'}">${Math.round(s.amt/1000)}k COP</span>
+        </div>`
+      ).join('');
+    }
+  }
+}
+
+// ─── PROGRESS ────────────────────────────────────────────────────────────────
+function renderProgress() {
+  const lv = getLevel(S.xp);
+  const pct = levelPct(S.xp);
+  const prev = LEVELS[LEVELS.indexOf(lv)-1];
+  const base = prev ? prev.max : 0;
+
+  if (el('p-level'))    el('p-level').textContent = 'Lv.' + lv.n + ' ' + lv.name;
+  if (el('p-xp'))       el('p-xp').textContent = S.xp.toLocaleString();
+  if (el('p-xp-bar'))   el('p-xp-bar').style.width = pct + '%';
+  if (el('p-xp-label')) el('p-xp-label').textContent = S.xp.toLocaleString() + ' / ' + lv.max.toLocaleString() + ' XP';
+  if (el('p-xp-pct'))   el('p-xp-pct').textContent = pct + '%';
+  if (el('p-streak'))   el('p-streak').textContent = S.streak;
+  if (el('p-txp'))      el('p-txp').textContent = S.todayXP;
+  if (el('p-hdone'))    el('p-hdone').textContent = S.habitsDone;
+  if (el('p-elog'))     el('p-elog').textContent = S.emoLogs;
+
+  // Areas
+  const aColors = {Cuerpo:'#FF4757',Mente:'#3742FA',Emocion:'#A855F7',Relaciones:'#2ED573',Finanzas:'#FFD700'};
+  const aIcons  = {Cuerpo:'💪',Mente:'🧠',Emocion:'🌊',Relaciones:'🌱',Finanzas:'💎'};
+  const pal = el('p-areas');
+  if (pal) {
+    pal.innerHTML = Object.entries(S.areas).map(([k,v]) => {
+      const p = Math.min(100, Math.round(v/12));
+      return `<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:0 16px 8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">${aIcons[k]}</span><span style="font-weight:600;font-size:14px">${k}</span></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:${aColors[k]}">${v} XP</span>
+        </div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" style="width:${p}%;background:${aColors[k]}"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  // Missions
+  const gymPct = Math.min(100, Math.round(S.gymThisWeek/3*100));
+  if (el('m-gym'))     el('m-gym').style.width = gymPct + '%';
+  if (el('m-gym-lbl')) el('m-gym-lbl').textContent = S.gymThisWeek + ' de 3';
+  const stopPct = Math.min(100, Math.round(S.stopCount/5*100));
+  if (el('m-stop'))     el('m-stop').style.width = stopPct + '%';
+  if (el('m-stop-lbl')) el('m-stop-lbl').textContent = S.stopCount + ' de 5';
+  const budgetOk = S.budget.spent <= S.budget.max;
+  if (el('m-budget'))     el('m-budget').style.width = budgetOk && S.budget.log.length ? '100%' : '0%';
+  if (el('m-budget-lbl')) el('m-budget-lbl').textContent = budgetOk && S.budget.log.length ? '✓ Dentro del presupuesto' : S.budget.spent > S.budget.max ? '⚠️ Presupuesto superado' : 'Sin gastos registrados aún';
+
+  // Logros
+  const LOGROS = [
+    {icon:'⚡',name:'Sistema activado',  desc:'Día 1 del sistema',           done: S.xp > 0},
+    {icon:'⏸️',name:'Primera pausa STOP',desc:'1 protocolo STOP completado', done: S.stopCount >= 1},
+    {icon:'🌙',name:'Primer checklist',  desc:'Diseñaste tu primer mañana',  done: !!S.habits['night']},
+    {icon:'🛡️',name:'Superviviente',     desc:'Usaste el Modo Supervivencia',done: S.survivalUsed},
+    {icon:'💪',name:'Primer entreno',    desc:'Completaste tu primer gym',   done: !!S.habits['gym']},
+    {icon:'🌊',name:'Emoción registrada',desc:'Tu primer check-in emocional',done: S.emoLogs >= 1},
+    {icon:'💰',name:'Control financiero',desc:'Registraste un gasto esta semana', done: S.budget.log.length > 0},
+    {icon:'🔥',name:'Racha de 3 días',   desc:'3 días consecutivos',         done: S.streak >= 3},
+  ];
+  const pl = el('p-logros');
+  if (pl) {
+    pl.innerHTML = LOGROS.map(l =>
+      `<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:0 16px 8px;display:flex;align-items:center;gap:12px;opacity:${l.done?1:.35}">
+        <span style="font-size:28px;filter:${l.done?'none':'grayscale(1)'}">${l.icon}</span>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">${l.name}</div><div style="font-size:12px;color:var(--text2);margin-top:2px">${l.desc}</div></div>
+        <span class="${l.done?'tag tag-green':'tag'}" style="${!l.done?'background:var(--card2);color:var(--text3);border-color:var(--border)':''}">${l.done?'✓':'Pendiente'}</span>
+      </div>`
+    ).join('');
+  }
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+function now() {
+  return new Date().toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
+}
+
+function save() {
+  try { localStorage.setItem('sop_state', JSON.stringify(S)); } catch(e){}
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem('sop_state');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      Object.assign(S, saved);
+      return true;
+    }
+  } catch(e){}
+  return false;
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  const hasSaved = load();
+
+  if (hasSaved && S.xp > 0) {
+    // Skip onboarding — go straight to app
+    document.getElementById('onboarding').style.display = 'none';
+    const main = document.getElementById('main');
+    main.style.display = 'flex';
+    main.style.flexDirection = 'column';
+    main.style.height = '100%';
+    main.style.position = 'relative';
+    buildWeekGrid();
+    buildAreasRow();
+    renderHabits();
+    renderBudget();
+    updateHomeUI();
+    nav('home');
+  } else {
+    document.getElementById('onboarding').style.display = 'block';
+    document.getElementById('main').style.display = 'none';
+  }
+});
+
+// Prevent iOS rubber-band scroll
+document.addEventListener('touchmove', e => {
+  if (e.target === document.body) e.preventDefault();
+}, {passive: false});
+</script>
+
+</body>
+</html>
